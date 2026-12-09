@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SAFETY-AGILE uses safety-guided expert demonstrations for quadrotor navigation in dense simulated forests and a densely cluttered indoor flight course.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>SAFETY-AGILE | Safety-Guided Imitation Learning</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to overview</a>
+  <header class="topbar">
+    <div class="nav-shell">
+      <a class="brand" href="#top">SAFETY<span>–</span>AGILE</a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#flights">Flights</a>
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <img class="hero-photo" src="assets/hero.webp" width="1920" height="1080" fetchpriority="high" alt="Successive quadrotor positions tracing a flight through the indoor obstacle course">
+    <div class="hero-inner page">
+      <div class="hero-copy">
+        <h1>SAFETY<span>-</span>AGILE</h1>
+        <p class="paper-title">Safety-Guided Imitation Learning for Agile Quadrotor Navigation</p>
+        <div class="hero-actions">
+          <a class="button secondary" href="assets/safety-agile-paper.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>
+            Paper
+          </a>
+          <a class="button primary" href="#flights">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+            Watch the flights
+          </a>
+          <a class="button secondary" href="https://github.com/GangLi-SYSU/safety-agile-project">
+            <svg class="github-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="overview" id="overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Overview</h2>
+      <div>
+        <p>SAFETY-AGILE trains a quadrotor to navigate densely cluttered environments. In simulation, an obstacle-distance search cost guides the expert’s reference paths closer to obstacles. At states along these paths, the expert samples local trajectories and uses collision checks to generate demonstrations for offline behavior cloning.</p>
+        <p>We evaluate the policy in dense simulated forests and deploy it without additional training in a tightly spaced indoor obstacle field.</p>
+      </div>
+    </section>
+
+    <section id="flights" aria-labelledby="flights-heading">
+      <div class="section-intro">
+        <h2 id="flights-heading">Flight Highlights</h2>
+        <p>Three flights through a densely cluttered indoor course, with trajectory overlays at the original playback speed.</p>
+      </div>
+      <div class="flight-list">
+        <figure class="flight">
+          <figcaption><h3>Indoor flight 1</h3><span>9.0 s</span></figcaption>
+          <div class="flight-media">
+            <video controls playsinline muted loop preload="none" width="960" height="540"
+              poster="assets/flight-1-poster.webp" aria-label="Indoor flight 1 with trajectory overlay">
+              <source src="assets/flight-1.mp4" type="video/mp4">
+              <a href="assets/flight-1.mp4">Watch indoor flight 1</a>
+            </video>
+          </div>
+        </figure>
+        <figure class="flight">
+          <figcaption><h3>Indoor flight 2</h3><span>10.4 s</span></figcaption>
+          <div class="flight-media">
+            <video controls playsinline muted loop preload="none" width="960" height="540"
+              poster="assets/flight-2-poster.webp" aria-label="Indoor flight 2 with trajectory overlay">
+              <source src="assets/flight-2.mp4" type="video/mp4">
+              <a href="assets/flight-2.mp4">Watch indoor flight 2</a>
+            </video>
+          </div>
+        </figure>
+        <figure class="flight">
+          <figcaption><h3>Indoor flight 3</h3><span>7.4 s</span></figcaption>
+          <div class="flight-media">
+            <video controls playsinline muted loop preload="none" width="960" height="540"
+              poster="assets/flight-3-poster.webp" aria-label="Indoor flight 3 with trajectory overlay">
+              <source src="assets/flight-3.mp4" type="video/mp4">
+              <a href="assets/flight-3.mp4">Watch indoor flight 3</a>
+            </video>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" aria-labelledby="results-heading">
+      <div class="section-intro">
+        <h2 id="results-heading">Results</h2>
+      </div>
+      <div class="result-block">
+        <h3>Closed-loop simulation</h3>
+        <p>We evaluate navigation success in dense simulated forests with mean tree spacings of 4 m and 5 m. Each method runs 50 trials per combination of tree spacing and commanded speed (3, 5, 7, and 10 m/s).</p>
+        <div class="plots">
+          <figure><a href="assets/success-spacing-4m.png"><img src="assets/success-spacing-4m.png" loading="lazy" alt="Navigation success rates for six methods at 4-meter mean tree spacing"></a><figcaption>4 m mean tree spacing</figcaption></figure>
+          <figure><a href="assets/success-spacing-5m.png"><img src="assets/success-spacing-5m.png" loading="lazy" alt="Navigation success rates for six methods at 5-meter mean tree spacing"></a><figcaption>5 m mean tree spacing</figcaption></figure>
+        </div>
+      </div>
+      <div class="result-block">
+        <h3>Real-world deployment</h3>
+        <p>The indoor test area is about 20 m long and contains 31 obstacles spaced about 1 m apart on average. The policy, trained in simulated forests, navigates among these previously unseen obstacle types without additional training. The flight speed limit is 2 m/s.</p>
+        <div class="plots physical">
+          <figure><a href="assets/platform.png"><img src="assets/platform.png" width="1200" height="801" loading="lazy" alt="Experimental quadrotor with labeled onboard components"></a><figcaption>Onboard hardware</figcaption></figure>
+          <figure><a href="assets/flight-avoidance-stroboscopic.png"><img src="assets/flight-avoidance-stroboscopic.png" width="1920" height="1080" loading="lazy" alt="Successive blue quadrotor positions trace an avoidance maneuver through closely spaced poles and boxes"></a><figcaption>Successive quadrotor positions during an autonomous flight through the indoor course.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="method-heading">
+      <div class="section-intro">
+        <h2 id="method-heading">Method</h2>
+        <p>The student policy takes a depth image, state estimates, and the desired flight direction as input and predicts candidate trajectories and their collision costs. Model predictive control (MPC) tracks the selected trajectory.</p>
+      </div>
+      <figure class="architecture">
+        <a href="assets/framework.png"><img src="assets/framework.png" width="2400" height="1353" loading="lazy" alt="SAFETY-AGILE framework showing privileged expert data collection in simulation, offline policy training, and onboard deployment with MPC"></a>
+        <figcaption>SAFETY-AGILE framework from expert data collection to real-world deployment.</figcaption>
+      </figure>
+      <div class="method-detail">
+        <div>
+          <h3>Expert data collection</h3>
+          <dl>
+            <dt>Unperturbed</dt><dd>Reference search without perturbation.</dd>
+            <dt>Random perturbation</dt><dd>Offsets in randomly sampled directions.</dd>
+            <dt>Safety-guided perturbation</dt><dd>Reference paths are guided toward nearby obstacles.</dd>
+          </dl>
+        </div>
+        <figure>
+          <a href="assets/expert-trajectories.png"><img src="assets/expert-trajectories.png" loading="lazy" alt="Expert reference trajectories from the baseline, random, and safety-guided strategies in the same forest scene"></a>
+          <figcaption>Reference paths from the three collection strategies.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="resources" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Resources</h2>
+      <p>The project repository contains the overview and experimental media. Code, pretrained policies, and datasets are planned for a later release.</p>
+      <p class="repository-link"><a href="https://github.com/GangLi-SYSU/safety-agile-project">SAFETY-AGILE on GitHub</a></p>
+      <p class="credits">This work builds on <a href="https://github.com/uzh-rpg/agile_autonomy">Agile Autonomy</a>, <a href="https://github.com/uzh-rpg/flightmare">Flightmare</a>, <a href="https://github.com/HKUST-Aerial-Robotics/VINS-Fusion">VINS-Fusion</a>, and <a href="https://doi.org/10.1109/ICRA55743.2025.11128298">SAFE-GIL</a>.</p>
+    </section>
+  </main>
+
+  <footer><div class="page"><a href="#top">SAFETY-AGILE</a><span>Project page</span></div></footer>
+
+  <dialog class="image-preview" aria-label="Image preview">
+    <div class="image-preview-bar">
+      <a class="image-preview-original" target="_blank" rel="noopener">Open original</a>
+      <form method="dialog">
+        <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+      </form>
+    </div>
+    <div class="image-preview-media"></div>
+  </dialog>
+</body>
+</html>
